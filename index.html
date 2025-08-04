@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face 3D Interativa com IA</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            min-width: 300px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        button.active {
+            background: #ff6b6b;
+        }
+
+        #status {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        select {
+            width: 100%;
+            padding: 5px;
+            border-radius: 3px;
+            border: none;
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="controls">
+            <h3>Controles da Face 3D</h3>
+            
+            <div class="control-group">
+                <label>Sentimento:</label>
+                <select id="emotion-select">
+                    <option value="neutral">Neutro</option>
+                    <option value="happy">Feliz</option>
+                    <option value="sad">Triste</option>
+                    <option value="angry">Raiva</option>
+                    <option value="surprised">Surpreso</option>
+                    <option value="fear">Medo</option>
+                    <option value="disgust">Nojo</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Intensidade: <span id="intensity-value">0.5</span></label>
+                <input type="range" id="intensity-slider" min="0" max="1" step="0.1" value="0.5">
+            </div>
+
+            <div class="control-group">
+                <label>Velocidade da Fala: <span id="speech-speed-value">1.0</span></label>
+                <input type="range" id="speech-speed" min="0.5" max="2" step="0.1" value="1.0">
+            </div>
+
+            <div class="control-group">
+                <button id="start-speaking">Iniciar Fala</button>
+                <button id="stop-speaking">Parar Fala</button>
+                <button id="auto-emotion" class="active">Auto Emoção</button>
+            </div>
+
+            <div class="control-group">
+                <label>Rotação Automática:</label>
+                <button id="toggle-rotation">Ativar/Desativar</button>
+            </div>
+        </div>
+
+        <div id="status">
+            <div>Status: <span id="current-status">Pronto</span></div>
+            <div>Emoção Atual: <span id="current-emotion">Neutro</span></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="face3d.js"></script>
+</body>
+</html>
